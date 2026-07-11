@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="w-full text-white min-h-screen bg-zinc-900 p-10">
+        <div class="absolute flex flex-col top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80">
+        <h3 class="flex justify-center text-3xl mb-6">login your account</h3>
+        <form class="flex flex-col" action="/login" method="post">
+            <label class="text-lg mb-1">Email</label> 
+            <input class="px-3 mb-2 py-1 rounded-md outline-none bg-transparent border-2 border-zinc-800" type="email" placeholder="email" name="email">
+             <label class="text-lg mb-1">Password</label> 
+            <input class="px-3 py-1 rounded-md outline-none bg-transparent border-2 border-zinc-800" type="password" placeholder="password" name="password">
+            <input class="px-5 py-2 mt-6 rounded-md bg-blue-500" type="submit" value="Login Account">
+            <div class="flex flex-col gap-2 mt-4 ">
+            <h2 class="flex justify-center">or</h2>
+            <a class="flex justify-center text-lg font-bold" href="/">signup Page</a>
+            </div>
+        </form>
+        </div>
+    </div>
+</body>
+</html>

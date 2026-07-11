@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="w-full text-white min-h-screen bg-zinc-900 px-5 py-5">
+        <div class="w-full h-9 flex justify-between item-center ">
+            <div class="flex gap-4">
+                <div class="h-14 w-15 overflow-hidden border rounded-full">
+                    <a href="/profile/upload" ><img class="w-full h-full object-cover "src="/images/uploads/<%=user.profilepic%>"></a>
+                </div>
+                <h3 class="text-3xl"><span  class="font-light">Hello, </span><%=user.username %></h3>
+            </div>
+            <a class="px-3 border rounded content-center" href="/logout">Logout</a>
+        </div>
+        <div class="flex justify-center">
+        <div class="w-80">
+        <h1 class="mt-5 flex justify-center text-2xl">You can create a new post</h1>
+        <form class="mt-6" action="/post" method="post">
+            <textarea placeholder="What's on your mind ?" maxlength="50" class="p-3 mb-2 outline-none w-full resize-none bg-transparent border-2 border-zinc-800 rounded-md" name="content"></textarea>
+            <input class="px-5 py-2 bg-blue-500 rounded-md" type="submit" value="Create New Post">
+        </form>
+        </div>
+        </div>
+        <div class="posts mt-20">
+            <h3 class="text-zinc-400 text-lg">Your posts.</h3>
+            <div class="flex flex-wrap w-full gap-4 postcontainer mt-5">
+                <% user.posts.reverse().forEach(function(post){ %>
+                <div class="relative w-77 min-h-40 p-1 break-words mb-4 px-3 rounded-md bg-zinc-800 border-2 border-none">
+                    <h4 class="text-blue-500 mb-1">@<%=user.username%></h4>
+                    <p class="tracking-tighter"><%=post.content%></p>
+                    <small class="absolute bottom-7 left-5 mt-auto inline-block"><%=post.likes.length%></small>
+                    <div class="absolute flex bottom-1 gap-4 mt-auto">
+                        <a class="text-blue-500" href="/like/<%= post._id %>">
+                            <%=post.likes.indexOf(user._id) == -1 ? "Like" : "unlike"%>
+                        </a>
+                        <a class="text-zinc-400" href="/edit/<%=post._id%>">edit</a>
+                        <a class="text-zinc-400" href="/delete/<%=post._id%>">delete</a>
+                    </div>
+                </div>
+                <% }) %>
+          </div>
+            
+        </div>
+    </div>
+</body>
+</html>
