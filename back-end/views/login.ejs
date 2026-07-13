@@ -11,6 +11,11 @@
         <div class="absolute flex flex-col top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80">
         <h3 class="flex justify-center text-3xl mb-6">login your account</h3>
         <form class="flex flex-col" action="/login" method="post">
+            <% if(message.length>0){ %>
+                        <Span class="flex justify-center mt-1 mb-1 text-red-500">
+                            <%= message %>
+                        </Span>
+                    <% } %>
             <label class="text-lg mb-1">Email</label> 
             <input class="px-3 mb-2 py-1 rounded-md outline-none bg-transparent border-2 border-zinc-800" type="email" placeholder="email" name="email">
              <label class="text-lg mb-1">Password</label> 
