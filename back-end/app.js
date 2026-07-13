@@ -148,7 +148,10 @@ app.post('/login', async (req, res) => {
             if (result) {
                 let token = jwt.sign({ email: user.email, userid: user._id },process.env.JWT_KEY);
 
-                res.cookie("token", token);
+                res.cookie("token", token,{
+                    httpOnly: true, 
+                    sameSite: "none"
+                });
 
                 return res.redirect("/profile");
             } else {
@@ -168,14 +171,19 @@ app.get('/logout',(req,res)=>{
     res.redirect("/login");
 });
 
-function isLoggedIn(req,res,next){
-    if(req.cookies.token == "") res.redirect("/login");
-    else{
-        let data = jwt.verify(req.cookies.token,process.env.JWT_KEY);
+function isLoggedIn(req, res, next) {
+    try {
+        if (!req.cookies.token) {
+            return res.redirect("/login");
+        }
+
+        let data = jwt.verify(req.cookies.token, process.env.JWT_KEY);
         req.user = data;
         next();
+
+    } catch (err) {
+        return res.redirect("/login");
     }
-        
 }
 
 app.listen(PORT, () => {
